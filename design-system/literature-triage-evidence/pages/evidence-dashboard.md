@@ -14,5 +14,5 @@ This page override supersedes the dashboard defaults in MASTER.md.
 
 ## Typography and evidence update
 - Hero uses 42–52px bold serif headings (46px on short desktop screens), 17–18px lead text, and 44px numerals. Sections share 34px semibold headings, 15–16px body text, 14px supporting text, and 12px captions. Mobile uses 33px hero and 28px section headings with 15px body text. Header navigation is unchanged.
-- Delivery evidence has four manually selected views in one stable frame: original overview, judgment reasoning, abstract-reading list, and archival explanation. The three additional JPGs are the user-provided original screenshots. No automatic carousel, stitched evidence, or additional tall image stack. Hero always shows the original overview.
+- Delivery evidence shows four labeled thumbnails together in one stable 2-by-2 gallery: original overview, judgment reasoning, abstract-reading list, and archival explanation. Each thumbnail opens its original screenshot. The three additional JPGs are the user-provided originals. No carousel, stitched evidence, or tall image stack. Hero always shows the original overview.
 - The footer has underlined vertical links: source review, then back to top. Remove the floating return control and the source-review arrow.

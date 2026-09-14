@@ -29,7 +29,6 @@ const workflowSteps = [
 function App() {
   const [data, setData] = useState<RunSummary | null>(null);
   const [error, setError] = useState(false);
-  const [emailPage, setEmailPage] = useState(0);
   const [activeSection, setActiveSection] = useState("top");
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -101,12 +100,11 @@ function App() {
   const featuredCase = data.cases.find((item) => item.relevance === "high") ?? data.cases[0];
   const emailImage = `${import.meta.env.BASE_URL}evidence/email-delivery-proof.png`;
   const emailPages = [
-    { src: emailImage, label: "交付概览", alt: "邮件首页：159篇处理结果与分层统计" },
-    { src: `${import.meta.env.BASE_URL}evidence/email-reasoning.jpg`, label: "判断理由", alt: "邮件正文：高度相关文献的判定理由、研究交叉点与阅读建议" },
-    { src: `${import.meta.env.BASE_URL}evidence/email-abstracts.jpg`, label: "浏览摘要", alt: "邮件正文：61篇浏览摘要类别中的前5篇展示" },
-    { src: `${import.meta.env.BASE_URL}evidence/email-archive.jpg`, label: "归档说明", alt: "邮件末尾：背景参考86篇已归档及运行记录入口" },
+    { src: emailImage, label: "交付概览", alt: "邮件首页：159篇处理结果与分层统计", width: 846, height: 1860 },
+    { src: `${import.meta.env.BASE_URL}evidence/email-reasoning.jpg`, label: "判断理由", alt: "邮件正文：高度相关文献的判定理由、研究交叉点与阅读建议", width: 1080, height: 2373 },
+    { src: `${import.meta.env.BASE_URL}evidence/email-abstracts.jpg`, label: "浏览摘要", alt: "邮件正文：61篇浏览摘要类别中的前5篇展示", width: 1080, height: 2373 },
+    { src: `${import.meta.env.BASE_URL}evidence/email-archive.jpg`, label: "归档说明", alt: "邮件末尾：背景参考86篇已归档及运行记录入口", width: 1080, height: 2373 },
   ];
-  const selectedEmail = emailPages[emailPage];
   const fullRunRecord = `${import.meta.env.BASE_URL}run-summary.json`;
   const promptLog = `${GITHUB_URL}/blob/master/docs/prompt-tuning-log.md`;
 
@@ -211,23 +209,29 @@ function App() {
             </div>
 
             <figure className="email-proof">
-              <a href={selectedEmail.src} target="_blank" rel="noreferrer" aria-label={`打开${selectedEmail.label}原尺寸截图`}>
-                <img
-                  src={selectedEmail.src}
-                  alt={selectedEmail.alt}
-                  width="846"
-                  height="1860"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span>查看原尺寸 <ArrowUpRight size={15} aria-hidden="true" /></span>
-              </a>
-              <div className="email-pages" role="group" aria-label="选择邮件证据截图">
+              <ul className="email-gallery" aria-label="四张邮件交付证据">
                 {emailPages.map((page, index) => (
-                  <button key={page.label} type="button" aria-pressed={index === emailPage} onClick={() => setEmailPage(index)}>{page.label}</button>
+                  <li key={page.label}>
+                    <a href={page.src} target="_blank" rel="noreferrer" aria-label={`打开${page.label}原尺寸截图`}>
+                      <div className="email-thumb-media">
+                        <img
+                          src={page.src}
+                          alt={page.alt}
+                          width={page.width}
+                          height={page.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                      <div className="email-thumb-copy">
+                        <strong><span aria-hidden="true">0{index + 1}</span>{page.label}</strong>
+                        <span>原图 <ArrowUpRight size={13} aria-hidden="true" /></span>
+                      </div>
+                    </a>
+                  </li>
                 ))}
-              </div>
-              <figcaption aria-live="polite">{emailPage + 1} / 4 · {selectedEmail.label}。2026.05 运行记录，于 2026.09 复现发送。</figcaption>
+              </ul>
+              <figcaption>四张均为 2026.05 运行记录，于 2026.09 复现发送。点击任一缩略图查看原尺寸。</figcaption>
             </figure>
           </div>
         </section>
